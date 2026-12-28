@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pruebas de Evaluación RA1 y RA2 — Pendientes</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f4c81;
+      --primary-hover: #0a365c;
+      --accent: #0891b2;
+      --accent-soft: #ecfeff;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --drive-bg: #f8fafc;
+      --drive-border: #cbd5e1;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #263349;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-hover: #7dd3fc;
+      --accent: #22d3ee;
+      --accent-soft: #083344;
+      --badge-bg: #1e3a5f;
+      --badge-text: #7dd3fc;
+      --drive-bg: #162032;
+      --drive-border: #475569;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.25s, color 0.25s;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #0f4c81 60%, #0891b2 100%);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 2rem;
+    }
+
+    .header-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-header {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-header:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1rem;
+      max-width: 720px;
+    }
+
+    /* Sticky Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0.65rem 1.5rem;
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1000px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .subsection-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 1.25rem 0 0.6rem;
+    }
+
+    /* Dates Grid */
+    .dates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .date-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+
+    .date-box .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .date-box .value {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Lists */
+    ul, ol {
+      padding-left: 1.35rem;
+      margin-top: 0.4rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    li ul {
+      margin-top: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .link {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .link:hover {
+      text-decoration: underline;
+    }
+
+    /* Criteria items */
+    .criteria-list {
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .criteria-list li {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+      margin-bottom: 0;
+    }
+
+    .criteria-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Drive Resources Box */
+    .drive-box {
+      margin-top: 1.5rem;
+      background: var(--drive-bg);
+      border: 1px dashed var(--drive-border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+
+    .drive-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .drive-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .drive-list li {
+      margin-bottom: 0;
+    }
+
+    .drive-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .drive-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .drive-empty {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* Info Box */
+    .info-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 1.1rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* Code tags for commands */
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 0.12rem 0.4rem;
+      border-radius: 5px;
+      font-size: 0.88em;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      padding: 2rem 1rem 3rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Print Styles */
+    @media print {
+      nav, .header-actions, .tabs {
+        display: none !important;
+      }
+      header {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-bottom: 2px solid #000000;
+        padding: 1rem 0;
+      }
+      header p, .tag-pill {
+        color: #333333 !important;
+        border-color: #333333 !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .drive-box {
+        border: 1px solid #cbd5e1 !important;
+        background: #f8fafc !important;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 1.5rem;
+      }
+      .tab-panel::before {
+        content: attr(data-print-title);
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #0f4c81;
+        margin: 1rem 0 0.5rem;
+        border-bottom: 1px solid #cbd5e1;
+        padding-bottom: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <span class="tag-pill">Pendientes · RA1 y RA2</span>
+        <div class="header-actions">
+          <button class="btn-header" id="themeToggle" aria-label="Cambiar tema">🌓 Tema</button>
+          <button class="btn-header" onclick="window.print()">🖨️ Imprimir / PDF</button>
+        </div>
+      </div>
+      <h1>Información de Pruebas de Evaluación</h1>
+      <p>Resultados de Aprendizaje RA1 y RA2 (Pendientes). Contenidos, criterios de evaluación, fechas y estructura de las pruebas.</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#fechas">Fechas</a>
+      <a href="#ra1-info">RA1: Contenidos y Criterios</a>
+      <a href="#ra2-info">RA2: Contenidos y Criterios</a>
+      <a href="#pruebas-ra1">Pruebas RA1</a>
+      <a href="#pruebas-ra2">Pruebas RA2</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- Fechas -->
+    <section id="fechas" class="card">
+      <h2 class="section-title">📅 Fechas de las pruebas de evaluación</h2>
+      <div class="dates-grid">
+        <div class="date-box">
+          <div class="label">RA1</div>
+          <div class="value">Semana del 11–15 enero, jueves 14 de enero</div>
+        </div>
+        <div class="date-box">
+          <div class="label">RA2</div>
+          <div class="value">Semana del 18–22 enero, jueves 21 de enero</div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- 📝 EDITAR ENLACES DE DRIVE AQUÍ (Fechas / Documentación general) -->
+      <!-- ========================================================= -->
+      <div class="drive-box">
+        <div class="drive-title">📎 Documentos y enlaces (Google Drive)</div>
+        <ul class="drive-list">
+          <li><a class="drive-link" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">📄 Calendario de pruebas (ejemplo)</a></li>
+          <!-- Para añadir más, copia y pega la línea de arriba y cambia el enlace y el texto -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- RA1 Info -->
+    <section id="ra1-info" class="card">
+      <h2 class="section-title">🌐 RA1. Estructura de las redes de datos</h2>
+      <p>Reconoce la estructura de las redes de datos identificando sus elementos y principios de funcionamiento.</p>
+
+      <h3 class="subsection-title">Contenidos</h3>
+      <p>Indicados en <a class="link" href="https://iespabloserrano.aeducar.es/" target="_blank" rel="noopener noreferrer">iespabloserrano.aeducar.es</a> en la <strong>Unidad 1</strong>:</p>
+      <ul>
+        <li>Unidad 1. Estructura de las redes de datos, elementos y principios de funcionamiento.</li>
+        <li>Unidad 1.1. Capa de acceso a red.</li>
+        <li>Unidad 1.2. Capa de red.</li>
+        <li>Unidad 1.3. Capa de transporte.</li>
+        <li>Unidad 1.4. Capa de aplicación.</li>
+      </ul>
+
+      <h3 class="subsection-title">Criterios de evaluación</h3>
+      <ul class="criteria-list">
+        <li><span class="criteria-badge">a)</span><span>Se han identificado los factores que impulsan la continua expansión y evolución de las redes de datos.</span></li>
+        <li><span class="criteria-badge">b)</span><span>Se han diferenciado los distintos medios de transmisión utilizados en las redes.</span></li>
+        <li><span class="criteria-badge">c)</span><span>Se han reconocido los distintos tipos de red y sus topologías.</span></li>
+        <li><span class="criteria-badge">d)</span><span>Se han descrito las arquitecturas de red y los niveles que las componen.</span></li>
+        <li><span class="criteria-badge">e)</span><span>Se ha descrito el concepto de protocolo de comunicación.</span></li>
+        <li><span class="criteria-badge">f)</span><span>Se ha descrito el funcionamiento de las pilas de protocolos en las distintas arquitecturas de red.</span></li>
+        <li><span class="criteria-badge">g)</span><span>Se han presentado y descrito los elementos funcionales, físicos y lógicos, de las redes de datos.</span></li>
+        <li><span class="criteria-badge">h)</span><span>Se han diferenciado los dispositivos de interconexión de redes atendiendo al nivel funcional en el que se encuadran.</span></li>
+      </ul>
+
+      <!-- ========================================================= -->
+      <!-- 📝 EDITAR ENLACES DE DRIVE AQUÍ (RA1: Contenidos y Criterios) -->
+      <!-- ========================================================= -->
+      <div class="drive-box">
+        <div class="drive-title">📎 Documentos y recursos RA1 (Google Drive)</div>
+        <ul class="drive-list">
+          <li><a class="drive-link" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">📁 Carpeta Unidad 1 (ejemplo)</a></li>
+          <!-- Añade aquí más enlaces <li><a class="drive-link" href="TU_ENLACE" target="_blank" rel="noopener noreferrer">📄 Nombre</a></li> -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- RA2 Info -->
+    <section id="ra2-info" class="card">
+      <h2 class="section-title">🔌 RA2. Integración en redes cableadas e inalámbricas</h2>
+      <p>Integración de ordenadores y periféricos en redes cableadas e inalámbricas, evaluando su funcionamiento y prestaciones.</p>
+
+      <h3 class="subsection-title">Contenidos</h3>
+      <p>Indicados en <a class="link" href="https://iespabloserrano.aeducar.es/" target="_blank" rel="noopener noreferrer">iespabloserrano.aeducar.es</a> en la <strong>Unidad 2</strong>.</p>
+
+      <h3 class="subsection-title">Criterios de evaluación</h3>
+      <ul class="criteria-list">
+        <li><span class="criteria-badge">a)</span><span>Se han identificado los estándares para redes cableadas e inalámbricas.</span></li>
+        <li><span class="criteria-badge">b)</span><span>Se han montado cables directos, cruzados y de consola.</span></li>
+        <li><span class="criteria-badge">c)</span><span>Se han utilizado comprobadores para verificar la conectividad de distintos tipos de cables.</span></li>
+        <li><span class="criteria-badge">d)</span><span>Se ha utilizado el sistema de direccionamiento lógico IP para asignar direcciones de red y máscaras de subred.</span></li>
+        <li><span class="criteria-badge">e)</span><span>Se han configurado adaptadores de red cableados e inalámbricos bajo distintos sistemas operativos.</span></li>
+        <li><span class="criteria-badge">f)</span><span>Se han integrado dispositivos en redes cableadas e inalámbricas.</span></li>
+        <li><span class="criteria-badge">g)</span><span>Se ha comprobado la conectividad entre diversos dispositivos y adaptadores inalámbricos sobre distintas configuraciones.</span></li>
+        <li><span class="criteria-badge">h)</span><span>Se han utilizado aplicaciones para representar el mapa físico y lógico de una red.</span></li>
+        <li><span class="criteria-badge">i)</span><span>Se ha monitorizado la red mediante aplicaciones basadas en el protocolo SNMP.</span></li>
+      </ul>
+
+      <!-- ========================================================= -->
+      <!-- 📝 EDITAR ENLACES DE DRIVE AQUÍ (RA2: Contenidos y Criterios) -->
+      <!-- ========================================================= -->
+      <div class="drive-box">
+        <div class="drive-title">📎 Documentos y recursos RA2 (Google Drive)</div>
+        <ul class="drive-list">
+          <li><a class="drive-link" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">📁 Carpeta Unidad 2 (ejemplo)</a></li>
+          <!-- Añade aquí más enlaces -->
+        </ul>
+      </div>
+    </section>
+
+    <!-- Pruebas RA1 -->
+    <section id="pruebas-ra1" class="card">
+      <h2 class="section-title">📝 RA1. Pruebas de evaluación</h2>
+
+      <div class="tabs" data-tab-group="ra1">
+        <button class="tab-btn active" data-target="ra1-p1">P1. Preguntas de tipo test</button>
+        <button class="tab-btn" data-target="ra1-p2">P2. Ejercicios prácticos</button>
+      </div>
+
+      <div id="ra1-p1" class="tab-panel active" data-group="ra1" data-print-title="P1. Preguntas de tipo test">
+        <div class="info-box">
+          Formato similar a las pruebas de evaluación de tipo test que se pueden realizar en los cursos de Cisco, pudiendo haber preguntas de opción múltiple.
+        </div>
+
+        <h3 class="subsection-title">a) Curso de Cisco CCNA: Introducción a las redes (<a class="link" href="https://netacad.com" target="_blank" rel="noopener noreferrer">netacad.com</a>)</h3>
+        <ul>
+          <li><strong>Módulo 1:</strong> Las redes en la actualidad.</li>
+          <li><strong>Módulo 3:</strong> Protocolos y modelos.</li>
+          <li><strong>Módulo 4:</strong> Capa física.</li>
+          <li><strong>Módulo 6:</strong> Capa de enlace de datos.</li>
+          <li><strong>Módulo 7:</strong> Switching Ethernet.</li>
+          <li><strong>Módulo 8:</strong> Capa de red.</li>
+          <li><strong>Módulo 9:</strong> Resolución de dirección.</li>
+          <li><strong>Módulo 11:</strong> Asignación de direcciones IPv4:
+            <ul>
+              <li>11.1. Estructura de la dirección IPv4.</li>
+              <li>11.2. Unidifusión, difusión y multidifusión de IPv4.</li>
+              <li>11.3. Tipos de direcciones IPv4.</li>
+            </ul>
+          </li>
+          <li><strong>Módulo 13:</strong> ICMP.</li>
+          <li><strong>Módulo 14:</strong> Capa de transporte.</li>
+          <li><strong>Módulo 15:</strong> Capa de aplicación.</li>
+        </ul>
+
+        <h3 class="subsection-title">b) Apuntes de Moodle</h3>
+        <ul>
+          <li>Carpeta <strong>«ARQUITECTURA TCP/IP. MODELO OSI»</strong>.</li>
+          <li>Medios de transmisión cableados.</li>
+          <li>Funciones capa de enlace, tramas, protocolos de acceso al medio y direcciones físicas.</li>
+          <li>Tipos de direcciones MAC.</li>
+          <li>Protocolo IPv4. Direcciones IPv4 y máscaras de red.</li>
+          <li>Protocolo ICMP.</li>
+        </ul>
+
+        <!-- ========================================================= -->
+        <!-- 📝 EDITAR ENLACES DE DRIVE AQUÍ (RA1 - P1 Tipo test)       -->
+        <!-- ========================================================= -->
+        <div class="drive-box">
+          <div class="drive-title">📎 Documentos para RA1 · P1 (Google Drive)</div>
+          <ul class="drive-list">
+            <li><a class="drive-link" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">📄 Apuntes TCP/IP y OSI (ejemplo)</a></li>
+            <!-- Añade aquí más enlaces -->
+          </ul>
+        </div>
+      </div>
+
+      <div id="ra1-p2" class="tab-panel" data-group="ra1" data-print-title="P2. Ejercicios prácticos">
+        <div class="info-box">
+          Ejercicios prácticos y preguntas cortas que deben ser respondidas adecuadamente según las indicaciones del enunciado y utilizando terminología técnica.
+        </div>
+        <p>Revisar diagramas, esquemas, etc., de los apuntes del <strong>Curso de Cisco CCNA: Introducción a las redes</strong> (<a class="link" href="https://netacad.com" target="_blank" rel="noopener noreferrer">netacad.com</a>) y de los apuntes de Moodle relacionados con:</p>
+        <ul>
+          <li><strong>Arquitectura TCP/IP y modelo OSI.</strong></li>
+          <li><strong>El funcionamiento de los protocolos de la capa de enlace de datos:</strong> Tramas de datos, direcciones MAC, CSMA/CD, CSMA/CA.</li>
+          <li><strong>Switching Ethernet.</strong></li>
+          <li><strong>El funcionamiento de los protocolos de la capa de red (Módulo 9, Módulo 11, Módulo 13):</strong> IPv4, ARP, ICMP.</li>
+          <li><strong>El funcionamiento de los protocolos de la capa de transporte (Módulo 14):</strong> TCP, UDP.</li>
+          <li><strong>El funcionamiento de los protocolos de la capa de aplicación (Módulo 15):</strong> DNS, DHCP.</li>
+        </ul>
+
+        <!-- ========================================================= -->
+        <!-- 📝 EDITAR ENLACES DE DRIVE AQUÍ (RA1 - P2 Prácticos)       -->
+        <!-- ========================================================= -->
+        <div class="drive-box">
+          <div class="drive-title">📎 Documentos para RA1 · P2 (Google Drive)</div>
+          <ul class="drive-list">
+            <li><a class="drive-link" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">📄 Esquemas y diagramas (ejemplo)</a></li>
+            <!-- Añade aquí más enlaces -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pruebas RA2 -->
+    <section id="pruebas-ra2" class="card">
+      <h2 class="section-title">🛠️ RA2. Pruebas de evaluación</h2>
+
+      <div class="tabs" data-tab-group="ra2">
+        <button class="tab-btn active" data-target="ra2-p1">P1. Preguntas de tipo test</button>
+        <button class="tab-btn" data-target="ra2-p2">P2. Ejercicios prácticos</button>
+      </div>
+
+      <div id="ra2-p1" class="tab-panel active" data-group="ra2" data-print-title="P1. Preguntas de tipo test">
+        <div class="info-box">
+          Formato similar a las pruebas de evaluación de tipo test que se pueden realizar en los cursos de Cisco, pudiendo haber preguntas de opción múltiple.
+        </div>
+        <p>En concreto, sobre los contenidos de los apuntes de Moodle:</p>
+        <ul>
+          <li><strong>REDES LOCALES. ESTÁNDARES IEEE802.3 Y IEEE802.11.</strong></li>
+          <li><strong>Montaje de cableado y conectores.</strong></li>
+        </ul>
+
+        <!-- ========================================================= -->
+        <!-- 📝 EDITAR ENLACES DE DRIVE AQUÍ (RA2 - P1 Tipo test)       -->
+        <!-- ========================================================= -->
+        <div class="drive-box">
+          <div class="drive-title">📎 Documentos para RA2 · P1 (Google Drive)</div>
+          <ul class="drive-list">
+            <li><a class="drive-link" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">📄 Estándares IEEE 802.3 / 802.11 (ejemplo)</a></li>
+            <!-- Añade aquí más enlaces -->
+          </ul>
+        </div>
+      </div>
+
+      <div id="ra2-p2" class="tab-panel" data-group="ra2" data-print-title="P2. Ejercicios prácticos">
+        <div class="info-box">
+          Ejercicios prácticos y preguntas cortas que deben ser respondidas adecuadamente según las indicaciones del enunciado y utilizando terminología técnica.
+        </div>
+        <ol>
+          <li><strong>Ejercicios de direcciones IPv4 y máscara de subred.</strong> (Modelo de ejercicios IPv4).</li>
+          <li><strong>Actividades sobre la configuración de equipos Windows y Linux en una red local.</strong> (Ver documento guía de configuración de equipos).</li>
+          <li><strong>Actividades sobre la utilización de herramientas y comandos:</strong>
+            <ul>
+              <li><strong>De la capa de red:</strong> <code>ping</code>, <code>traceroute</code>, etc. — Ver actividades propuestas en Moodle sobre estos comandos y actividades del curso de NetAcad CCNA: Introducción a las redes locales, <strong>módulo 13</strong>.</li>
+              <li><strong>De la capa de transporte:</strong> <code>netstat</code>, <code>ss</code>, etc. — Ver actividades propuestas en Moodle sobre estos comandos y actividades del curso de NetAcad CCNA: Introducción a las redes locales, <strong>módulo 14</strong>.</li>
+              <li><strong>De la capa de aplicación:</strong> <code>ssh</code>, <code>nslookup</code>, <code>dig</code>, etc. — Ver actividades propuestas en Moodle sobre estos comandos y actividades del curso de NetAcad CCNA: Introducción a las redes locales, <strong>módulo 15</strong>.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <!-- ========================================================= -->
+        <!-- 📝 EDITAR ENLACES DE DRIVE AQUÍ (RA2 - P2 Prácticos)       -->
+        <!-- ========================================================= -->
+        <div class="drive-box">
+          <div class="drive-title">📎 Documentos para RA2 · P2 (Google Drive)</div>
+          <ul class="drive-list">
+            <li><a class="drive-link" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">📄 Modelo de ejercicios IPv4 (ejemplo)</a></li>
+            <li><a class="drive-link" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">📄 Guía de configuración de equipos (ejemplo)</a></li>
+            <!-- Añade aquí más enlaces -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Información de Pruebas de Evaluación · RA1 y RA2 (Pendientes) · IES Pablo Serrano
+  </footer>
+
+  <script>
+    // Dark / Light mode toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Interactive Tabs (independent per section)
+    document.querySelectorAll('.tabs').forEach(tabGroup => {
+      const groupName = tabGroup.getAttribute('data-tab-group');
+      const buttons = tabGroup.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll(`.tab-panel[data-group="${groupName}"]`);
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          buttons.forEach(b => b.classList.remove('active'));
+          panels.forEach(p => p.classList.remove('active'));
+
+          btn.classList.add('active');
+          const targetId = btn.getAttribute('data-target');
+          document.getElementById(targetId).classList.add('active');
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
